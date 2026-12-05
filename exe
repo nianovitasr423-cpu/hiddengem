@@ -1,0 +1,28 @@
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+void judul() {
+    system("color 0B");
+    system("title DIGITAL FOOD MENU");
+
+    cout << "DIGITAL FOOD MENU" << endl;
+
+    system("pause");
+    system("cls");
+}
+
+void menu() {
+    cout << "1. Makanan" << endl;
+    cout << "2. Minuman" << endl;
+}
+
+int main() {
+    judul();
+    menu();
+
+    return 0;
+}
