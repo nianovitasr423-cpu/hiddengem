@@ -1,0 +1,31 @@
+
+name: Build EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64
+
+      - name: Compile C++
+        run: |
+          x86_64-w64-mingw32-g++ -x c++ exe -o DigitalFoodMenu.exe -static -static-libgcc -static-libstdc++
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigitalFoodMenu
+          path: DigitalFoodMenu.exe
